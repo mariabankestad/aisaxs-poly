@@ -45,9 +45,10 @@ loop. Even when a fit converges, the SAXS inverse problem is non-unique:
 many different parameter sets can produce essentially the same one-dimensional
 SAXS profile.
 
-The framework addresses both problems. A neural surrogate of the physical
-forward model makes fitting fast enough that large-scale multi-start
-optimisation is practical. Rather than reporting a single best-fit parameter set, the
+The framework addresses both problems. The physical simulator describes the
+particle on two length scales: a core-shell particle and a stochastic
+interior. A neural surrogate of this simulator makes fitting fast enough that
+large-scale multi-start optimisation is practical. Rather than reporting a single best-fit parameter set, the
 framework retains an ensemble of near-optimal solutions and characterises
 which parameter directions the data constrains and which remain degenerate.
 
@@ -117,8 +118,12 @@ analysis tools work across very different particle systems:
   particles. No neural network — the form factor is evaluated analytically.
 - **Learned forward model with heterogeneous interior** (Gaussian random
   field core + neural surrogate). Built for LNPs, where no analytical form
-  factor captures the stochastic interior. The surrogate is approximately
-  four orders of magnitude faster than the JAX physical simulation.
+  factor captures the stochastic interior. The Gaussian random field
+  reproduces a wide range of scattering signals from the particle interior.
+  Combined with the core-shell particle, the simulator separates the
+  contribution of the interior from that of the particle shape. The surrogate
+  is approximately four orders of magnitude faster than the JAX physical
+  simulation.
 
 ## Method at a glance
 
